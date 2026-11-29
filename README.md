@@ -1,56 +1,34 @@
-# Aboveground Biomass Prediction
+# Spatially Explicit Aboveground Biomass Modeling
 
-## Overview
+This project uses remote sensing and spatial data science to model aboveground biomass (AGB) in the Mangueirinha Indigenous Land, Brazil. It uses 2020 ESA Biomass CCI estimates as the target and Sentinel-1, Sentinel-2, SRTM elevation, and canopy-height products as predictors.
 
-The prediction of aboveground biomass is essential for understanding ecosystems and the sustainable management of natural resources. However, field data collection faces cost and feasibility limitations when applied on a large scale, making accurate biomass mapping challenging. As an alternative, remote sensing, combined with machine learning techniques, has proven to be an scalable and effective tool for estimating biomass in large areas, with greater precision and lower cost.
+The [spatial modeling notebook](<notebooks/02 - Modelagem de Biomassa espacialmente explícita (2026).ipynb>) combines:
 
-The workflow on this project utilizes a combination of diverse datasets. First of all is MapBiomas (collection 7) to make a Land Use and Land Cover analysis on the area of interest. Then, the target variable is sampled using ESA CCI Global Forest Above Ground Biomass. The Harmonized Sentinel-2 MSI (Level-2A) and Sentinel-1 SAR GRD with log scaling were used to get vegetation indices, biophysical parameters and texture measures as features. The features also incorporates NASA SRTM Digital Elevation (30m) and ETH Global Sentinel-2 10m Canopy Height (2020), contributing to a robust and detailed approach.
+- Global and local Moran's I, LISA, and semivariograms to explore spatial patterns.
+- Spatial blocks and cross-validation to compare a global Random Forest (RF) with a Geographical Random Forest (GRF).
+- Feature selection, residual analysis, and a descriptive feature-space coverage diagnostic.
+- GRF mapping and an exploratory comparison with Brazil's National Forest Inventory (IFN).
 
-### Acknowledgments 
-This research was made possible by the crucial scientific contributions of Giulia Molisse and Erli Pinto dos Santos. They exemplify the altruistic spirit of science by making knowledge open and accessible, thereby strengthening collaboration within our community.
-Checkout their work !
+Against ESA, spatial cross-validation yielded RMSEs of **34.61 t/ha** for RF and **34.67 t/ha** for GRF. These measure agreement with a modeled product, not field accuracy. GRF is the primary mapping model because of the spatial focus, not demonstrated superiority.
 
-- [Giulia Molisse - Above Ground Biomass Estimation: implementation of a Sentinel-2 based exploratory workflow](https://github.com/giuliamolisse/AboveGroundBiomassEstimation)
-- [Erli Pinto dos Santos - Vegetation cover monitoring in tropical regions using SAR-C dual-polarization index: seasonal and spatial influences](https://github.com/eupassarinho/GoogleEarthEngine-sentinel1-vegetation-indices)
+You can read the full explanation for this project in this [medium article](https://medium.com/@sandrosena/por-que-a-geografia-pode-enganar-seus-modelos-de-machine-learning-5f1ebdddf9d0).
 
-#### I invite you to dive into the methodology and results in my [Medium](https://medium.com/@sandrosena/modeling-above-ground-biomass-with-machine-learning-and-remote-sensing-e82a9ea9926f) post.
+## Getting started
 
-## Objectives
+Create the environment and start Jupyter:
 
-The primary objective of this work was to:
+```bash
+mamba env create -f environment.yml
+mamba activate biomass-spatial-modeling
+jupyter lab
+```
 
-- Develop and implement predictive models for aboveground biomass using remote sensing data.
-- Assess the accuracy of these models and compare it with National Forest Inventory (NFI) data.
-- Generate reliable maps of aboveground biomass for the study area.
+Open the spatial notebook from `notebooks/`, authenticate Google Earth Engine, and set `EE_PROJECT` to your own project. Place the required study-area shapefile and input data in `input/`. Follow the notebook's instructions to export the sample CSV and predictor raster to Google Drive and download them locally; exports are disabled by default. GRF fitting and raster prediction can be slow. Maps and figures are saved to `output/`.
 
-## Methodology
+## Limitations
 
-The methodology included the following key components:
+The IFN comparison is exploratory: collection dates and positional accuracy are unavailable, spatial supports differ, and shared reference sources cannot be ruled out.
 
-- **Sampling Techniques:** Methods for selecting representative data samples such as grid and random sampling.
-- **K-Fold Cross-Validation and Feature Scaling:** Used to assess model performance and avoid overfitting.
-- **Feature Selection:** Identification of relevant features for model training with Mean Decrease in Accuracy (MDA) and Mean Decrease in Impurity (MDI).
-- **Hyperparameter Optimization:** Fine-tuning model parameters with Bayesian and Random Search for improved accuracy 
-- **Model Explanation with SHAP:** Interpreting model predictions to understand feature contributions.
-- **Validation with NFI Data:** Comparing model predictions with data from the National Forest Inventory (NFI).
+## Related work
 
-## Accuracy Assessment
-
-Model performance was evaluated using metrics obtained through K-fold cross-validation, including:
-
-- **Root Mean Square Error (RMSE)**
-- **Mean Absolute Error (MAE)**
-- **Adjusted Coefficient of Determination (R²)**
-
-### Results
-
-- **Random Forest Model:** Adjusted R² = 62.7%
-- **XGBoost Model:** Adjusted R² = 62.0%
-- **Artificial Neural Network (DNN):** Adjusted R² = 60.4%
-
-When comparing the predicted biomass with data obtained from NFI, a difference of -8.66 t/ha was identified, indicating that the Random Forest model's predictions are, on average, lower than the values measured directly in the field. 
-
-Additionally, the Mann-Whitney U test found no statistically significant differences in performance metrics among the models.
-
-## Contribution
-This work contributes to the field of environmental management by providing a tool that can be used to support decision-making in conservation policies and the sustainable use of forest resources.
+The [original notebook](<notebooks/01 - Modelagem de Biomassa (2024).ipynb>) and its [Medium article](https://medium.com/@sandrosena/modeling-above-ground-biomass-with-machine-learning-and-remote-sensing-e82a9ea9926f) present the earlier approach. This project also builds on work by [Giulia Molisse](https://github.com/giuliamolisse/AboveGroundBiomassEstimation) and [Erli Pinto dos Santos](https://github.com/eupassarinho/GoogleEarthEngine-sentinel1-vegetation-indices).
