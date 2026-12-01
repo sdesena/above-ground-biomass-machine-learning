@@ -9,7 +9,7 @@ The [spatial modeling notebook](<notebooks/02 - Modelagem de Biomassa espacialme
 - Feature selection, residual analysis, and a descriptive feature-space coverage diagnostic.
 - GRF mapping and an exploratory comparison with Brazil's National Forest Inventory (IFN).
 
-Against ESA, spatial cross-validation yielded RMSEs of **34.61 t/ha** for RF and **34.67 t/ha** for GRF. These measure agreement with a modeled product, not field accuracy. GRF is the primary mapping model because of the spatial focus, not demonstrated superiority.
+GRF is the primary mapping model because of the spatial focus, not demonstrated superiority. Results from the earlier sampling workflow do not describe the new native-grid workflow, which requires a fresh run.
 
 You can read the full explanation for this project in this [medium article](https://medium.com/@sandrosena/por-que-a-geografia-pode-enganar-seus-modelos-de-machine-learning-5f1ebdddf9d0).
 
@@ -23,11 +23,11 @@ mamba activate biomass-spatial-modeling
 jupyter lab
 ```
 
-Open the spatial notebook from `notebooks/`, authenticate Google Earth Engine, and set `EE_PROJECT` to your own project. Place the required study-area shapefile and input data in `input/`. Follow the notebook's instructions to export the sample CSV and predictor raster to Google Drive and download them locally; exports are disabled by default. GRF fitting and raster prediction can be slow. Maps and figures are saved to `output/`.
+Open the spatial notebook from `notebooks/`, authenticate Google Earth Engine, and set `EE_PROJECT` to your own project. Place the required study-area shapefile and input data in `input/`. Follow the notebook to export six band groups on the native ESA grid to Google Drive (exports are disabled by default), download them to `input/esa_native_2020_groups/`, and assemble the stack and samples locally. If a GeoTIFF lacks band descriptions, the notebook requires explicit confirmation of its task and band order. The three-pixel systematic stride is not exactly 300 m in both directions. GRF fitting and raster prediction can be slow. New maps and figures are saved to `output/esa_native/`.
 
 ## Limitations
 
-The IFN comparison is exploratory: collection dates and positional accuracy are unavailable, spatial supports differ, and shared reference sources cannot be ruled out.
+Agreement with ESA is not field accuracy; ESA and some predictors share input sources. Reprojection uses nearest-neighbor sampling, not spatial aggregation, and does not make the sources' physical footprints equivalent. The IFN comparison is exploratory: collection dates and positional accuracy are unavailable, spatial supports differ, and shared reference sources cannot be ruled out.
 
 ## Related work
 
